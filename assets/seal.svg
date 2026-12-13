@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <title>佐藤</title>
+  <g fill="none" stroke="#ebcd98" stroke-width="3.4" stroke-linejoin="round">
+    <circle cx="60" cy="60" r="57" fill="#192720" stroke-width="4"/>
+    <!-- 佐 -->
+    <path d="M47 4.5L4.5 47M25 26.5V51"/>
+    <path d="M32.5 19H99.6M60 3V19L25 51M43 34.5H111M77 34.5V51"/>
+    <!-- 「工」の底辺と「艹」の横線を共有 -->
+    <path d="M3.7 51H116.3M44 42V59M86 42V59"/>
+    <!-- 藤 -->
+    <path d="M25 105V66H44V114.7M25 79H44M25 92H44"/>
+    <path d="M55 56L65 66M102 56L92 66M53 66H116.7M53 78H114M76 51V66L44 98M85 78L102 98"/>
+    <path d="M75 84V115M62 88L68 94M88 88L82 94M44 114.7L75 100L92 107"/>
+  </g>
+</svg>

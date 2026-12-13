@@ -1,239 +1,261 @@
-const skillData = {
-  languages: {
-    category: "Languages",
-    title: "言葉を選び、処理を組み立てる",
-    description:
-      "Python を軸に、データ処理、API、実験コードを行き来します。必要に応じて Web 側の言語も使い、検証から見える形までつなぎます。",
-    tags: ["Python", "SQL", "JavaScript", "TypeScript", "C++", "Java"],
-  },
-  ai: {
-    category: "AI & Data",
-    title: "言葉の奥行きを、データから観察する",
-    description:
-      "自然言語処理、LLM、BERT 系モデル、データ分析を使い、主観表現や医療テキストの扱い方を実験します。",
-    tags: ["NLP", "LLMs", "BERT", "PyTorch", "NumPy", "Pandas"],
-  },
-  backend: {
-    category: "Backend",
-    title: "研究の気配を、使える入口へつなぐ",
-    description:
-      "API、データベース、クラウド環境を組み合わせ、試作をシステムとして動かせる状態に整えます。",
-    tags: ["API development", "PostgreSQL", "AWS", "REST", "Auth"],
-  },
-  tools: {
-    category: "Tools",
-    title: "手入れし続けるための道具箱",
-    description:
-      "GitHub、VS Code、検証用の小さなスクリプトを使い、作ったものを記録しながら改善していきます。",
-    tags: ["Git", "GitHub", "VS Code", "Search Console", "Automation"],
-  },
-};
-
 const themes = [
   {
-    title: "小さな評価指標をひとつ作る",
-    body: "今日は、モデルの出力を眺めるだけで終わらせず、良し悪しを比べるための小さなものさしを作る日です。",
+    title: "同じ質問を言い換えてみる",
+    body: "LLM への質問の語尾だけを変えると、回答に違いは出るでしょうか。",
   },
   {
-    title: "データの前処理を一段だけ丁寧にする",
-    body: "表記ゆれ、欠損、不要な記号。地味な整え方が、あとで結果の読みやすさを助けます。",
+    title: "表記の違いを探す",
+    body: "「頭痛」と「頭が痛い」をまとめて数えると、どんな情報が失われるでしょうか。",
   },
   {
-    title: "LLMに同じ質問を別の聞き方で投げる",
-    body: "プロンプトを少し変え、答えの揺れを観察します。主観表現の扱いを見るには、揺れそのものが手がかりになります。",
+    title: "選択肢の順番を入れ替える",
+    body: "二択の質問で、先に書いたほうが選ばれやすくなっていないか確かめてみましょう。",
   },
   {
-    title: "APIの返り値を人にやさしくする",
-    body: "正しく動くことに加えて、読めるエラー、扱いやすいJSON、次に直しやすい構造を意識します。",
+    title: "エラーを一つ起こしてみる",
+    body: "API に必要な項目を一つ省いてみましょう。返ってきたメッセージから、直し方が分かりますか？",
   },
   {
-    title: "研究メモを一枚だけ公開できる形にする",
-    body: "未来の自分が読み返せるように、目的、試したこと、結果、次の一手を短く残します。",
+    title: "昨日の実験を再現する",
+    body: "残しておいたメモだけで、同じ条件でもう一度実験を始められますか？",
   },
   {
-    title: "失敗例をひとつ保存する",
-    body: "うまくいかなかった出力や実験条件は、次の改善の地図になります。きれいな結果だけを残さない日です。",
+    title: "平均が同じ二人を探す",
+    body: "五段階の評価で、毎回 3 を選ぶ人と 1 と 5 を交互に選ぶ人。違いを伝えるなら、どんな図を描きますか？",
   },
 ];
 
-function setSkill(key) {
-  const data = skillData[key] || skillData.languages;
-  const category = document.querySelector("#skill-category");
-  const title = document.querySelector("#skill-title");
-  const description = document.querySelector("#skill-description");
-  const tags = document.querySelector("#skill-tags");
+function setupHeroSlides() {
+  const slides = document.querySelector(".hero-slides");
+  const images = [...slides.querySelectorAll("img")];
+  let current = images[0];
+  let waiting = false;
 
-  category.textContent = data.category;
-  title.textContent = data.title;
-  description.textContent = data.description;
-  tags.replaceChildren(
-    ...data.tags.map((tag) => {
-      const item = document.createElement("span");
-      item.textContent = tag;
-      return item;
-    })
-  );
+  const ready = image => image.complete && image.naturalWidth > 0;
 
-  document.querySelectorAll(".skill-tab").forEach((button) => {
-    const active = button.dataset.skill === key;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-selected", String(active));
+  function advance() {
+    // まだ読み込めていない写真は飛ばし、次がなければ今の写真を残す。
+    const index = images.indexOf(current);
+    const next = [...images.slice(index + 1), ...images.slice(0, index)].find(ready);
+    waiting = !next;
+    if (!next) return;
+
+    current.classList.remove("is-current", "is-first");
+    if (ready(current)) current.classList.add("is-leaving");
+    current = next;
+    current.classList.add("is-current");
+  }
+
+  function updateImages() {
+    if (waiting || (current.complete && !ready(current))) advance();
+  }
+
+  slides.addEventListener("animationend", event => {
+    if (event.animationName === "zoom-out") advance();
+    if (event.animationName === "dissolve") event.target.classList.remove("is-leaving");
   });
+  images.forEach(image => {
+    image.addEventListener("load", updateImages);
+    image.addEventListener("error", updateImages);
+  });
+  updateImages();
 }
 
-function setupSkillTabs() {
-  document.querySelectorAll(".skill-tab").forEach((button) => {
-    button.addEventListener("click", () => setSkill(button.dataset.skill));
+function setupNavigation() {
+  const toggle = document.querySelector(".menu-toggle");
+  const header = document.querySelector(".site-header");
+  const links = [...document.querySelectorAll(".nav a")];
+  const sections = links.map(link => document.querySelector(link.hash));
+  function closeMenu() {
+    toggle.setAttribute("aria-expanded", "false");
+  }
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
   });
-}
-
-function setupRecordFilters() {
-  const filterButtons = document.querySelectorAll(".filter-button");
-  const records = document.querySelectorAll(".record-card");
-
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-
-      filterButtons.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
-
-      records.forEach((record) => {
-        const show = filter === "all" || record.dataset.kind === filter;
-        record.classList.toggle("is-hidden", !show);
-      });
+  document.addEventListener("click", event => {
+    if (!toggle.contains(event.target)) closeMenu();
+  });
+  header.addEventListener("focusout", event => {
+    if (!header.contains(event.relatedTarget)) closeMenu();
+  });
+  header.addEventListener("keydown", event => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  let previous;
+  function updateCurrent() {
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = bottom ? sections.at(-1) :
+      sections.filter(section => section.getBoundingClientRect().top <= header.offsetHeight + 32).pop();
+    if (previous === current) return;
+    previous = current;
+    links.forEach((link, index) => {
+      if (sections[index] === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
+  }
+  window.addEventListener("scroll", updateCurrent, { passive: true });
+  window.addEventListener("resize", updateCurrent);
+  new ResizeObserver(updateCurrent).observe(document.body);
+  updateCurrent();
+}
+
+function setupWorkCarousel() {
+  const track = document.querySelector(".work-track");
+  const [previous, next] = document.querySelectorAll(".work-gallery button");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frame;
+  let destination;
+
+  function updatePosition() {
+    const left = destination ?? track.scrollLeft;
+    previous.disabled = left <= 1;
+    next.disabled = left + track.clientWidth >= track.scrollWidth - 1;
+  }
+
+  function slideWidth() {
+    return track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
+  }
+
+  function stopSlide() {
+    cancelAnimationFrame(frame);
+    destination = undefined;
+    track.classList.remove("is-sliding");
+    updatePosition();
+  }
+
+  function move(direction, { from = destination ?? track.scrollLeft, animate = !reducedMotion.matches } = {}) {
+    const step = slideWidth();
+    const target = (Math.round(from / step) + direction) * step;
+    const end = Math.max(0, Math.min(target, track.scrollWidth - track.clientWidth));
+    if (end === destination) return;
+
+    // 連打時は直前の行き先から枚数を数え、今見えている位置から滑らかに動かす。
+    cancelAnimationFrame(frame);
+    const start = track.scrollLeft;
+    if (!animate || Math.abs(end - start) < 1) {
+      track.scrollLeft = end;
+      stopSlide();
+      return;
+    }
+    destination = end;
+    track.classList.add("is-sliding");
+    updatePosition();
+    const started = performance.now();
+    function slide(now) {
+      const t = Math.min(1, Math.max(0, (now - started) / 680));
+      // 出だしに加速し、余韻を残しながら次の写真の位置で止まる。
+      const eased = 1 - (1 - t) ** 3 * (1 + 3 * t);
+      track.scrollLeft = start + (end - start) * eased;
+      if (t < 1) frame = requestAnimationFrame(slide);
+      else stopSlide();
+    }
+    frame = requestAnimationFrame(slide);
+  }
+
+  // 矢印を押したときは端末の視差設定にかかわらず、移動の方向を見せる。
+  previous.addEventListener("click", () => move(-1, { animate: true }));
+  next.addEventListener("click", () => move(1, { animate: true }));
+  track.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    track.focus({ preventScroll: true });
+    move(event.key === "ArrowRight" ? 1 : -1);
   });
+  track.addEventListener("scroll", updatePosition, { passive: true });
+  new ResizeObserver(stopSlide).observe(track);
+  track.addEventListener("wheel", event => {
+    if (destination !== undefined && (event.deltaX || event.shiftKey)) stopSlide();
+  }, { passive: true });
+  updatePosition();
+
+  // タッチ操作はブラウザに任せ、マウスでつかんだ間だけ吸着を解除する。
+  let drag;
+  track.addEventListener("pointerdown", event => {
+    if (destination !== undefined) stopSlide();
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, left: track.scrollLeft };
+  });
+  track.addEventListener("pointermove", event => {
+    if (event.pointerId !== drag?.id || !(event.buttons & 1)) return;
+    const distance = drag.x - event.clientX;
+    if (!track.hasPointerCapture(drag.id)) {
+      if (Math.abs(distance) < 5) return;
+      track.setPointerCapture(drag.id);
+      track.classList.add("is-dragging");
+    }
+    track.scrollLeft = drag.left + distance;
+  });
+  function finishDrag(event) {
+    if (event.pointerId !== drag?.id) return;
+    const from = drag.left;
+    const distance = track.scrollLeft - from;
+    drag = null;
+    track.classList.remove("is-dragging");
+    // 短めのドラッグでも、元の写真に戻らず隣まで送る。
+    if (Math.abs(distance) > 40 && Math.abs(distance) < slideWidth()) {
+      move(Math.sign(distance), { from });
+    }
+  }
+  track.addEventListener("pointerup", finishDrag);
+  track.addEventListener("lostpointercapture", finishDrag);
 }
 
 function setupThemeLottery() {
   const title = document.querySelector("#theme-title");
   const body = document.querySelector("#theme-body");
-  const drawButton = document.querySelector("#theme-draw");
-  let currentThemeIndex = -1;
-  const dayKey = new Date().toLocaleDateString("ja-JP", {
-    timeZone: "Asia/Tokyo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
+  const day = Math.floor((Date.now() + 9 * 3600000) / 86400000); // 日本時間の午前0時に更新
+  let index = day % themes.length;
+  function draw() {
+    title.textContent = themes[index].title;
+    body.textContent = themes[index].body;
+  }
+  draw();
+  document.querySelector("#theme-draw").addEventListener("click", () => {
+    const step = 1 + Math.floor(Math.random() * (themes.length - 1));
+    index = (index + step) % themes.length;
+    draw();
   });
-  const initialIndex = [...dayKey].reduce((sum, char) => sum + char.charCodeAt(0), 0) % themes.length;
-
-  function draw(index) {
-    let nextIndex = typeof index === "number" ? index : Math.floor(Math.random() * themes.length);
-    if (themes.length > 1 && nextIndex === currentThemeIndex) {
-      nextIndex = (nextIndex + 1) % themes.length;
-    }
-    currentThemeIndex = nextIndex;
-
-    const theme = themes[nextIndex];
-    title.textContent = theme.title;
-    body.textContent = theme.body;
-  }
-
-  draw(initialIndex);
-  drawButton.addEventListener("click", () => draw());
 }
 
-function formatDate(value) {
-  return new Intl.DateTimeFormat("ja-JP", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  }).format(new Date(value));
-}
-
-function renderRepos(repos) {
-  const list = document.querySelector("#repo-list");
-  const status = document.querySelector("#repo-status");
-  const visibleRepos = repos.filter((repo) => !repo.fork).slice(0, 6);
-
-  if (!visibleRepos.length) {
-    status.textContent = "公開リポジトリが見つかりませんでした。";
-    return;
+function renderRepo(repo) {
+  const row = document.createElement("article");
+  const link = document.createElement("a");
+  link.href = repo.html_url;
+  link.textContent = repo.name;
+  row.append(link);
+  if (repo.description) {
+    const description = document.createElement("p");
+    description.textContent = repo.description;
+    row.append(description);
   }
-
-  status.textContent = `公開リポジトリ ${visibleRepos.length} 件を更新順に表示しています。`;
-  list.replaceChildren(
-    ...visibleRepos.map((repo) => {
-      const card = document.createElement("article");
-      card.className = "repo-card reveal is-visible";
-
-      const meta = document.createElement("p");
-      meta.className = "repo-meta";
-      meta.textContent = `Updated ${formatDate(repo.updated_at)}`;
-
-      const title = document.createElement("h3");
-      title.textContent = repo.name;
-
-      const description = document.createElement("p");
-      description.textContent = repo.description || "説明文はまだありません。これから育つ余白です。";
-
-      const tags = document.createElement("div");
-      tags.className = "repo-tags";
-      [repo.language, `${repo.stargazers_count} stars`].filter(Boolean).forEach((text) => {
-        const tag = document.createElement("span");
-        tag.textContent = text;
-        tags.append(tag);
-      });
-
-      const link = document.createElement("a");
-      link.href = repo.html_url;
-      link.target = "_blank";
-      link.rel = "noreferrer";
-      link.textContent = "リポジトリを見る";
-
-      card.append(meta, title, description, tags, link);
-      return card;
-    })
-  );
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  const updated = new Date(repo.updated_at).toLocaleDateString("ja-JP");
+  const stars = repo.stargazers_count ? `★ ${repo.stargazers_count}` : "";
+  meta.textContent = [repo.language, stars, `${updated} 更新`].filter(Boolean).join("　");
+  row.append(meta);
+  return row;
 }
 
 async function loadGitHubRepos() {
   const status = document.querySelector("#repo-status");
-
   try {
     const response = await fetch("https://api.github.com/users/s1300200/repos?sort=updated&per_page=12");
-    if (!response.ok) {
-      throw new Error(`GitHub API status: ${response.status}`);
-    }
-    renderRepos(await response.json());
-  } catch (error) {
-    status.innerHTML =
-      'GitHub の読み込みに失敗しました。時間をおいて再読み込みするか、<a href="https://github.com/s1300200">GitHub プロフィール</a> を見てください。';
+    if (!response.ok) throw new Error(response.status);
+    const repos = (await response.json()).filter(repo => !repo.fork).slice(0, 6);
+    document.querySelector("#repo-list").replaceChildren(...repos.map(renderRepo));
+    status.textContent = repos.length ? "" : "公開リポジトリはありません。";
+  } catch {
+    status.textContent = "一覧を読み込めませんでした。GitHub でご覧ください。";
   }
 }
 
-function setupRevealAnimations() {
-  const targets = document.querySelectorAll(".reveal");
-
-  if (!("IntersectionObserver" in window)) {
-    targets.forEach((target) => target.classList.add("is-visible"));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.16 }
-  );
-
-  targets.forEach((target) => observer.observe(target));
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  setupSkillTabs();
-  setupRecordFilters();
-  setupThemeLottery();
-  setupRevealAnimations();
-  loadGitHubRepos();
-});
+setupHeroSlides();
+setupNavigation();
+setupWorkCarousel();
+setupThemeLottery();
+loadGitHubRepos();
