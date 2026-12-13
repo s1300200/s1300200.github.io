@@ -205,19 +205,78 @@ function setupWorkCarousel() {
 }
 
 function setupThemeLottery() {
+  const button = document.querySelector("#theme-draw");
+  const box = document.querySelector(".lot-box");
+  const stick = box.querySelector(".lot-stick");
+  const result = document.querySelector("#theme-result");
   const title = document.querySelector("#theme-title");
   const body = document.querySelector("#theme-body");
-  const day = Math.floor((Date.now() + 9 * 3600000) / 86400000); // 日本時間の午前0時に更新
-  let index = day % themes.length;
-  function draw() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let index = -1;
+
+  function play(element, frames, duration, easing = "ease-in-out") {
+    if (!element.animate) return;
+    const animation = element.animate(frames, { duration, easing });
+    return animation.finished.catch(() => {}); // 中断されても次の状態に進める
+  }
+
+  async function draw() {
+    const gentle = reducedMotion.matches;
+    if (index === -1) {
+      const day = Math.floor((Date.now() + 9 * 3600000) / 86400000);
+      index = day % themes.length;
+    } else {
+      if (!gentle) await play(result, [
+        { opacity: 1, transform: "translateY(0)" },
+        { opacity: 0, transform: "translateY(10px) scale(.94)" },
+      ], 200);
+      result.hidden = true;
+      box.hidden = false;
+      index = (index + 1 + Math.floor(Math.random() * (themes.length - 1))) % themes.length;
+    }
+
+    // 視差効果を減らす設定でも、引いたときの筒の揺れと棒は残す。
+    const tilt = gentle ? 9 : 15;
+    const lift = gentle ? 0 : 9;
+    const shake = [-1, 1, -.9, .9, -.7, .7].map((amount, i) => ({
+      transform: `translateY(-${lift}px) rotate(${tilt * amount}deg)`,
+      offset: (i + 1) * .095,
+      easing: "ease-in-out",
+    }));
+    const duration = gentle ? 1100 : 1250;
+    await Promise.all([
+      play(box, [
+        { opacity: 1, transform: "none" },
+        ...shake,
+        { transform: "none", offset: .67 },
+        { opacity: 1, offset: .89 },
+        { opacity: 0 },
+      ], duration, "linear"),
+      play(stick, [
+        { transform: "scaleY(0)", offset: .61 },
+        { transform: "scaleY(1)", offset: .79 },
+        { transform: "scaleY(.94)" },
+      ], duration, "linear"),
+    ]);
+    box.hidden = true;
     title.textContent = themes[index].title;
     body.textContent = themes[index].body;
+    result.hidden = false;
+    button.textContent = "もう一度引く";
+    if (!gentle) await play(result, [
+      { opacity: 0, transform: "translateY(-12px)", clipPath: "inset(0 0 85%)" },
+      { opacity: 1, transform: "none", clipPath: "inset(0)" },
+    ], 360);
   }
-  draw();
-  document.querySelector("#theme-draw").addEventListener("click", () => {
-    const step = 1 + Math.floor(Math.random() * (themes.length - 1));
-    index = (index + step) % themes.length;
-    draw();
+
+  button.addEventListener("click", async () => {
+    if (button.hasAttribute("aria-disabled")) return;
+    button.setAttribute("aria-disabled", "true");
+    try {
+      await draw();
+    } finally {
+      button.removeAttribute("aria-disabled");
+    }
   });
 }
 

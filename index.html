@@ -56,12 +56,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261213-fullheight">
-    <script src="assets/js/main.js?v=20261213-tech" defer></script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261213-translucent">
+    <script src="assets/js/main.js?v=20261213-shake" defer></script>
   </head>
   <body id="top">
     <header class="site-header">
-      <div class="wrap header-inner">
+      <div class="header-inner">
         <a class="brand" href="#top" aria-label="佐藤滉太のページトップへ">
           <img class="seal" src="assets/seal.svg?v=sato" width="44" height="44" alt="">佐藤 滉太
         </a>
@@ -105,7 +105,7 @@
 
       <section id="work" aria-labelledby="work-title" aria-roledescription="カルーセル">
         <div class="landscape">
-          <img src="assets/yamato.svg?v=20261213-panorama" width="2040" height="280" alt="">
+          <img src="assets/yamato-moon.webp" width="2172" height="224" alt="">
           <h2 class="wrap" id="work-title">研究と制作<span lang="en">Selected work</span></h2>
         </div>
         <div class="work-gallery">
@@ -122,12 +122,12 @@
               <p>Python / PyTorch / BERT / NumPy / pandas</p>
             </article>
             <article class="work-slide">
-              <img src="assets/guest-kaiseki.webp?v=20261213-feast" alt="" width="1200" height="800" loading="lazy" draggable="false">
+              <img src="assets/guest-kaiseki.webp?v=20261213-hassun" alt="" width="1200" height="800" loading="lazy" draggable="false">
               <h3><a href="https://github.com/s1300200/kaggle_pokemoncard" draggable="false">ポケモンカードの対戦 AI <span aria-hidden="true">↗</span></a></h3>
               <p>Python / HTML / ルールベース <span class="related">関連分野 RL</span></p>
             </article>
             <article class="work-slide">
-              <img src="assets/guest-hiroen.webp?v=20261213-shoji" alt="" width="1200" height="800" loading="lazy" draggable="false">
+              <img src="assets/guest-hiroen.webp?v=20261213-kage" alt="" width="1200" height="800" loading="lazy" draggable="false">
               <h3><a href="https://github.com/s1300200/Kirby_annotation" draggable="false">画像からマスクを生成する実験 <span aria-hidden="true">↗</span></a></h3>
               <p>Python / PyTorch / pix2pix / YOLO / OpenCV</p>
             </article>
@@ -141,18 +141,22 @@
         </div>
       </section>
 
-      <section class="split framed" id="theme">
+      <section class="framed" id="theme">
         <h2>研究おみくじ<span lang="en">Daily draw</span></h2>
-        <div>
-          <div aria-live="polite">
-            <h3 id="theme-title">同じ質問を言い換えてみる</h3>
-            <p id="theme-body">LLM への質問の語尾だけを変えると、回答に違いは出るでしょうか。</p>
+        <div class="lot-stage" aria-live="polite" aria-atomic="true">
+          <div class="lot-box" aria-hidden="true">
+            <span class="lot-stick"></span>
+            <img src="assets/omikuji.svg" width="80" height="112" alt="">
           </div>
-          <button class="text-link" type="button" id="theme-draw">もう一枚ひく <span aria-hidden="true">↻</span></button>
+          <div id="theme-result" hidden>
+            <h3 id="theme-title"></h3>
+            <p id="theme-body"></p>
+          </div>
         </div>
+        <button class="text-link" type="button" id="theme-draw" aria-controls="theme-result">おみくじを引く</button>
       </section>
 
-      <section class="wrap split" id="repos">
+      <section class="wrap" id="repos">
         <h2>GitHub<span lang="en">Recent repositories</span></h2>
         <div>
           <p id="repo-status" role="status">公開リポジトリを読み込んでいます。</p>

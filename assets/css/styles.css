@@ -43,7 +43,7 @@ h1, h2, h3 {
   font: 500 1em/1.5 var(--serif);
   letter-spacing: .08em;
 }
-h2 { font-size: clamp(28px, 2.6vw, 38px); }
+h2 { font-size: clamp(28px, 2.6vw, 38px); text-align: center; }
 h3 { font-size: clamp(20px, 1.8vw, 26px); }
 h2 span {
   display: block;
@@ -57,13 +57,8 @@ h2 span {
   width: min(84%, 1100px);
   margin-inline: auto;
 }
-.split {
-  display: grid;
-  grid-template-columns: 32% minmax(0, 1fr);
-  gap: 6%;
-  padding-block: clamp(80px, 8vw, 120px);
-}
-.split p { color: var(--muted); }
+#theme h2, #repos h2 { margin-bottom: clamp(24px, 2.5vw, 36px); }
+#repos p { color: var(--muted); }
 h3 + p { margin-top: 1em; }
 .text-link {
   display: inline-flex;
@@ -80,10 +75,15 @@ h3 + p { margin-top: 1em; }
 
 /* 表札と目次 */
 .site-header {
+  --header-inset: clamp(18px, 3vw, 36px);
   position: sticky;
   z-index: 5;
   top: 0;
+  margin-bottom: calc(-1 * var(--header));
   background: var(--lacquer) var(--washi);
+  background-color: color-mix(in srgb, var(--lacquer) 82%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
   border-bottom: 1px solid var(--line);
 }
 .header-inner, .brand, .nav, footer {
@@ -92,6 +92,7 @@ h3 + p { margin-top: 1em; }
 }
 .header-inner {
   justify-content: space-between;
+  padding-inline: var(--header-inset);
   height: calc(var(--header) - 1px);
 }
 .brand {
@@ -121,9 +122,9 @@ h3 + p { margin-top: 1em; }
   overflow: clip;
   display: grid;
   align-items: end;
-  min-height: calc(100vh - var(--header));
-  min-height: calc(100svh - var(--header));
-  padding-block: 16px clamp(16px, 5svh, 56px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: calc(var(--header) + 16px) clamp(16px, 5svh, 56px);
   background: #162019;
   color: var(--ivory);
 }
@@ -188,17 +189,14 @@ h1 { font-size: clamp(36px, 3.75vw, 54px); line-height: calc(1em + 11px); }
 
 /* 山並みと作品目録 */
 #work {
-  background: var(--pine) var(--washi);
-  border-block: 1px solid var(--line);
-  padding-bottom: clamp(44px, 6vw, 90px);
+  padding-bottom: clamp(12px, 1.5vw, 24px);
 }
 .landscape {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
-  height: clamp(150px, 14vw, 224px);
-  border-bottom: 1px solid var(--line);
+  min-height: clamp(120px, 10.25vw, 180px);
 }
 .landscape img {
   position: absolute;
@@ -207,9 +205,17 @@ h1 { font-size: clamp(36px, 3.75vw, 54px); line-height: calc(1em + 11px); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 56% 35%;
+  object-position: 66% 29%;
+  filter: grayscale(1) contrast(1.1) brightness(1.15);
+  opacity: .78;
+  /* 中央の文字の下では山を薄くし、右の月は残す。 */
+  mask-image:
+    linear-gradient(transparent, #000 32% 58%, transparent),
+    linear-gradient(to right, transparent, #000 30%, #0005 47% 53%, #000 68% 78%, transparent);
+  mask-composite: intersect;
 }
-.landscape h2 { font-size: clamp(32px, 3vw, 44px); }
+.landscape h2 { font-size: clamp(30px, 2.75vw, 40px); }
+.landscape h2 span { margin-top: 4px; color: var(--muted); }
 .work-gallery {
   --columns: 3;
   --gap: clamp(18px, 2.4vw, 32px);
@@ -217,7 +223,7 @@ h1 { font-size: clamp(36px, 3.75vw, 54px); line-height: calc(1em + 11px); }
   position: relative;
   container-type: inline-size;
   width: min(84%, 1100px, 100% - 132px);
-  margin: clamp(28px, 3.5vw, 52px) auto 0;
+  margin: clamp(24px, 2.75vw, 40px) auto 0;
 }
 .work-track {
   display: grid;
@@ -294,6 +300,12 @@ h1 { font-size: clamp(36px, 3.75vw, 54px); line-height: calc(1em + 11px); }
 .work-gallery button:disabled { opacity: .35; cursor: default; }
 
 /* 公開コード */
+#repos {
+  max-width: 740px;
+  padding-block: clamp(62px, 7vw, 96px);
+  text-align: center;
+}
+#repo-list { text-align: start; }
 #repo-list article { border-bottom: 1px solid var(--line); padding: 18px 0; }
 #repo-list article:first-child { padding-top: 0; }
 #repo-list a {
@@ -318,7 +330,6 @@ footer {
 
 @media (max-width: 980px) {
   .wrap { width: 88%; }
-  .split { grid-template-columns: 30% minmax(0, 1fr); }
   .work-gallery { --columns: 2; }
 }
 @media (max-width: 760px) {
@@ -339,20 +350,19 @@ footer {
     top: 100%;
     left: 0;
     width: 100%;
-    padding: 14px 6% 22px;
+    padding: 14px var(--header-inset) 22px;
     background: var(--lacquer) var(--washi);
     border-block: 1px solid var(--line);
     max-height: calc(100svh - var(--header));
     overflow: auto;
   }
   .menu-toggle[aria-expanded="true"] + .nav { display: grid; gap: 0; }
-  .split { grid-template-columns: 1fr; gap: 32px; padding-block: 62px; }
   .hero-slides img { object-position: 65% center; }
   .hero::after { background: rgb(9 16 13 / 44%); }
   .name-en { font-size: 21px; margin-top: 22px; }
   .name-en span { font-size: 14px; letter-spacing: .01em; }
   .lead { font-size: 15px; }
-  .landscape { height: clamp(112px, 23vw, 146px); }
+  .landscape { min-height: clamp(96px, 17vw, 120px); }
   .landscape h2 { font-size: clamp(23px, 5.6vw, 32px); }
   h2 span { font-size: 16px; margin-top: 5px; }
   .work-gallery { --inset: 4px; width: calc(100% - 100px); }
@@ -373,9 +383,8 @@ footer {
   width: min(1080px, 100% - 2 * var(--gutter));
   margin-inline: auto;
   scroll-margin-top: 18px;
-  padding: 64px;
-  grid-template-columns: 268px minmax(0, 1fr);
-  gap: 56px;
+  padding: 44px 64px;
+  text-align: center;
   border: 1px solid rgb(215 181 121 / 45%);
   border-radius: 18px;
   overflow-wrap: anywhere;
@@ -383,20 +392,48 @@ footer {
 .framed h2 { font-size: 34px; }
 .framed h3 { font-size: 24px; text-wrap: balance; }
 #about {
+  position: relative;
+  overflow: hidden;
   width: fit-content;
   max-width: calc(100% - 2 * var(--gutter));
   padding-block: clamp(24px, 2.5vw, 36px);
-  margin-block: 32px;
-  text-align: center;
+  margin-block: 56px 36px;
   color: #261b12;
   background:
     var(--washi),
-    linear-gradient(115deg, #f8dfbc, #f6d3a7 55%, #f0c795);
+    linear-gradient(115deg, #f6dfbf, #f5dbb8 55%, #f2d4ac);
   border-color: #d6a574;
   outline: 1px solid rgb(117 65 28 / 45%);
   outline-offset: -8px;
 }
-#about h2 span { color: #84451f; }
+/* 案内状の茶の枝と、表札と同じ「佐藤」の朱印 */
+#about::before, #about::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+#about::before {
+  top: 0;
+  left: 0;
+  width: 28%;
+  opacity: .86;
+  aspect-ratio: 120 / 112;
+  background: url("../tea-sprig.svg") no-repeat center / contain;
+}
+#about::after, .lot-box::after {
+  aspect-ratio: 1;
+  mask: url("../seal.svg?v=sato") center / contain no-repeat;
+  mask-mode: luminance;
+}
+#about::after {
+  right: 5%;
+  bottom: 6%;
+  width: 9%;
+  transform: rotate(-7deg);
+  background: #ab3d24;
+  mix-blend-mode: multiply;
+}
+#about h2 span { margin-top: 3px; color: #84451f; }
 .prose {
   margin-top: clamp(16px, 1.6vw, 22px);
   font-family: var(--serif);
@@ -405,37 +442,91 @@ footer {
   text-wrap: balance;
 }
 .prose p + p { margin-top: 1lh; }
+/* 筒と引いた札は同じ位置に置き、引き直してもボタンが動かないようにする。 */
 #theme {
   margin-top: clamp(32px, 5vw, 72px);
   background: var(--pine) var(--washi);
 }
-#theme-body { min-height: 2lh; }
+.lot-stage {
+  display: grid;
+  place-items: center;
+  min-height: 168px;
+}
+.lot-box {
+  position: relative;
+  transform-origin: 50% 72%;
+}
+.lot-box img { display: block; }
+.lot-box::after {
+  content: "";
+  position: absolute;
+  inset: 47px 27px auto;
+  background: #f4d695;
+}
+.lot-stick {
+  position: absolute;
+  left: 35px;
+  bottom: 103px;
+  width: 10px;
+  height: 48px;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  background: linear-gradient(#c0472d 7px, #e7c98f 7px);
+  border-right: 2px solid #ac773d;
+  border-radius: 2px 2px 0 0;
+}
+#theme-result {
+  width: min(100%, 640px);
+  padding: 22px clamp(18px, 3vw, 36px);
+  background: #f6e9ce var(--washi);
+  color: #33261c;
+  outline: 1px solid #b37556;
+  outline-offset: -6px;
+  box-shadow: 0 4px 12px #0e171340;
+}
+#theme-title { color: #843420; }
+#theme-body {
+  margin-top: 10px;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+#theme-draw {
+  min-height: 44px;
+  min-width: 8em;
+  justify-content: center;
+  margin-top: 18px;
+  color: var(--gold);
+  font: 500 17px/1.6 var(--serif);
+  letter-spacing: .12em;
+}
+#theme-draw:hover { color: var(--ivory); }
+#theme-draw[aria-disabled="true"] { cursor: wait; }
 
 @media (max-width: 1050px) {
   .framed {
     --gutter: 32px;
-    padding: 52px 40px;
-    grid-template-columns: 216px minmax(0, 1fr);
-    gap: 30px;
+    padding: 40px;
   }
   .framed h2 { font-size: 28px; }
-  #about { margin-block: 26px; }
+  #about { margin-block: 44px 28px; padding-bottom: 48px; }
+  #about::after { bottom: 14px; width: 30px; }
 }
 @media (max-width: 760px) {
   .framed {
     --gutter: 20px;
     padding: 40px 28px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
     border-radius: 14px;
   }
   .framed h3 { font-size: 21px; }
-  #about { margin-block: 20px; }
+  #about { margin-block: 36px 24px; }
 }
 @media (max-width: 480px) {
   .framed { --gutter: 14px; padding-inline: 20px; }
+  .lot-stage { min-height: 200px; }
+  #theme-title { font-size: 18px; }
 }
 @media (max-width: 370px) {
+  .lot-stage { min-height: 218px; }
   .framed { --gutter: 12px; padding-inline: 18px; }
   .framed h2 { font-size: 26px; }
   .prose { font-size: 14px; letter-spacing: .04em; }
@@ -466,7 +557,7 @@ body { animation: fade-in 1.4s ease-in-out var(--opening-delay) backwards; }
 @media (prefers-reduced-motion: no-preference) {
   html:focus-within { scroll-behavior: smooth; }
   @supports (animation-timeline: view()) {
-    .split, #about, .landscape {
+    #repos, .framed, .landscape {
       animation: arrive linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 32%;

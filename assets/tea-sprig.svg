@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 112">
+  <defs>
+    <g id="leaf" stroke-linejoin="round">
+      <path fill="#73704a" fill-opacity=".21" stroke-width=".85"
+        d="M0 0Q4-8 12-10L11-9Q16-12 21-11L20-10Q24-11 29-10L28-9Q34-10 40-7L39-6Q45-6 52-3Q45-2 40 1L41 1Q35 4 30 4L31 5Q27 7 20 7L21 8Q7 10 0 0Z"/>
+      <path stroke-width=".85" d="M-4 1Q18-6 46-3"/>
+      <path stroke-width=".5" d="M4-1Q7-6 11-8M10-2Q12-7 18-10M16-3Q19-7 25-10M23-4Q27-7 32-8M30-4L38-7M36-4L42-5M4-1L10 5M9-2Q12 3 18 7M15-3Q18 2 25 6M21-4Q25 1 31 4M27-4Q32 0 36 2M34-4L41 0"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#53442a" stroke-linecap="round" opacity=".82">
+    <path fill="#53442a" stroke-width=".4" d="M-4 92Q13 78 21 62Q29 47 42 41Q51 37 57 32Q68 21 84 22Q70 22 58 30L42 39Q28 44 18 62Q10 76-4 86Z"/>
+    <path stroke-width="1.1" d="M21 61Q27 49 23 38M40 41Q55 38 68 48M44 39L49 28M21 63Q26 61 39 67M59 30L68 33"/>
+    <use xlink:href="#leaf" transform="translate(24 42) rotate(-107) scale(.92)"/>
+    <use xlink:href="#leaf" transform="translate(48 31) rotate(-55) scale(.87 .83)"/>
+    <use xlink:href="#leaf" transform="translate(76 22) rotate(-11) scale(.80 .68)"/>
+    <use xlink:href="#leaf" transform="translate(67 33) rotate(17) scale(.67 .55)"/>
+    <use xlink:href="#leaf" transform="translate(62 45) rotate(39)"/>
+    <use xlink:href="#leaf" transform="translate(17 69) rotate(112) scale(.81 .72)"/>
+    <g transform="translate(43 72)" stroke-width=".85" fill="#f9e7cb">
+      <path d="M-3 1C-18-2-12-15-6-13Q-1-14 2-3C5-17 21-11 13-1Q10 3 4 3"/>
+      <path d="M-3 1C-19-5-19 9-11 11Q-4 12 0 4C-4 21 13 15 9 8C20 9 18-4 5-1"/>
+      <path d="M-4-3C-11-15 5-21 6-10Q6-5 2-2M1 3C7 10 10 7 13 5M-2 2Q-6 7-10 6"/>
+      <path fill="#967139" d="M-5 0L-6-3L-3-3L-3-6L0-4L3-6L3-3L6-2L4 0L5 3L2 3L0 6L-2 3L-5 3Z"/>
+    </g>
+  </g>
+</svg>

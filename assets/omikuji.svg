@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 112">
+  <defs>
+    <linearGradient id="lacquer">
+      <stop stop-color="#5d1f14"/>
+      <stop offset=".16" stop-color="#973d25"/>
+      <stop offset=".23" stop-color="#8a301e"/>
+      <stop offset=".23" stop-color="#b34a2e"/>
+      <stop offset=".77" stop-color="#923322"/>
+      <stop offset=".77" stop-color="#732719"/>
+      <stop offset="1" stop-color="#451c14"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#a5753b"/>
+      <stop offset=".24" stop-color="#efd49b"/>
+      <stop offset=".74" stop-color="#d9ae65"/>
+      <stop offset="1" stop-color="#956a36"/>
+    </linearGradient>
+    <path id="band" d="M3 0L20 5H60L77 0V4L60 9H20L3 4Z"/>
+  </defs>
+  <path fill="url(#lacquer)" stroke="#ba8748" d="M3 8H77V102L60 108H20L3 102Z"/>
+  <path fill="#bc5736" stroke="#ebc886" d="M3 8L20 2H60L77 8L60 14H20Z"/>
+  <path fill="#31190f" stroke="#e3b674" d="M31 7H49L46 10H34Z"/>
+  <g fill="url(#brass)">
+    <use href="#band" y="9"/>
+    <use href="#band" y="97"/>
+  </g>
+  <path fill="none" stroke="#e1b973" d="M3 16L20 21H60L77 16M3 94L20 99H60L77 94M20 21V99M60 21V99"/>
+  <path fill="none" stroke="#e9c587" stroke-width=".7" d="M24 29Q28 29 28 25H52Q52 29 56 29V91Q52 91 52 95H28Q28 91 24 91Z"/>
+  <path fill="#e9c587" d="M40 32L42 37L40 42L38 37ZM40 78L42 83L40 88L38 83Z"/>
+</svg>
